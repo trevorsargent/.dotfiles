@@ -1,0 +1,18 @@
+(deflisten discord_status
+  :initial '{"state":"unknown","mute":null,"text":"Discord: unknown","color":"#a6adc8","tooltip":"Waiting for observed Discord status"}'
+  "python3 ~/.config/hypr/scripts/discord-rpc-status.py --application-id 1557473100906500176")
+
+(defwidget discord_mute_status []
+  (box :class "date-widget discord-status ${discord_status.state}"
+    :orientation "v" :space-evenly false
+    :tooltip "${discord_status.text}. ${discord_status.tooltip}"
+    (overlay :vexpand true
+      (label :class "discord-icon"
+        :text {discord_status.state == "muted" ? "󰍭" : "󰍬"}
+        :halign "center" :valign "center")
+      (label :class "discord-state-mark" :halign "end" :valign "end"
+        :text {discord_status.state == "disconnected" ? "×" : "?"}
+        :visible {discord_status.state != "muted" && discord_status.state != "unmuted"}))
+    ; Preserve a full accessible status label while matching the battery row height.
+    (label :class "discord-accessible-status" :text {discord_status.text}
+      :limit-width 1 :halign "center")))

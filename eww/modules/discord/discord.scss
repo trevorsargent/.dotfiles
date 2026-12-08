@@ -1,0 +1,22 @@
+.discord-icon {
+    font-family: "Symbols Nerd Font";
+    font-size: 0.85rem;
+    font-weight: 900;
+}
+
+.discord-status {
+    min-width: 16px;
+
+    label { color: #a6adc8; }
+    &.unmuted label { color: inherit; }
+    &.muted label { color: #f38ba8; }
+}
+
+.discord-state-mark {
+    font-size: 0.65rem;
+}
+
+.discord-accessible-status {
+    font-size: 1rem;
+    opacity: 0;
+}
