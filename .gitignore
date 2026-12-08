@@ -13,3 +13,4 @@ claude/.claude/file-history/
 claude/.claude/plugins/
 claude/.claude/history.jsonl
 claude/.claude/.credentials.json
+__pycache__/
