@@ -45,3 +45,5 @@ alias cc="fzfcode"
 
 # Open rship + sibling repos as one Zed workspace
 zr() { zed ~/Code/rship ~/Code/myko ~/Code/hyphae }
+
+alias pa="prime-agent"
