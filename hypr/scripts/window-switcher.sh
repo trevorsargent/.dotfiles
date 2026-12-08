@@ -5,7 +5,7 @@ json=$(hyprctl clients -j)
 mapfile -t addrs < <(jq -r '.[] | select(.mapped) | .address' <<<"$json")
 mapfile -t labels < <(jq -r '.[] | select(.mapped) | "[\(.workspace.name)] \(.class): \(.title)"' <<<"$json")
 
-choice=$(printf '%s\n' "${labels[@]}" | GTK_THEME=Default wofi --show dmenu --prompt window)
+choice=$(printf '%s\n' "${labels[@]}" | GIO_USE_VFS=local GTK_THEME=Default wofi --show dmenu --prompt window)
 [ -z "$choice" ] && exit 0
 
 for i in "${!labels[@]}"; do
