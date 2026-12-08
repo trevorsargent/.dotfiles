@@ -1,4 +1,4 @@
-(defwidget progress_bar [percent]
+(defwidget progress_bar [percent ?state]
   (box
     :valign "end"
     :height 2
@@ -6,7 +6,7 @@
     :class "progress-container"
     (transform
       :scale-x "${(percent + 0.01)}%"
-      (box :class "progress" :height 2)
+      (box :class "progress ${state ?: ''}" :height 2)
     )
   )
 )

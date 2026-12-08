@@ -3,6 +3,7 @@
 (include "modules/weather/weather.yuck")
 (include "modules/mouse/mouse.yuck")
 (include "modules/headset/headset.yuck")
+(include "modules/discord/discord.yuck")
 
 (defwidget clock []
   (box
@@ -24,6 +25,7 @@
       ;   (label  :text {formattime(EWW_TIME, "%R")} :width BOX)
     ; )
     (box :orientation "h" :space-evenly false :valign "center" :class "clock-info"
+      (discord_mute_status)
       (headset_battery)
       (mouse_battery)
       (weather)

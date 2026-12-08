@@ -1,19 +1,28 @@
 (include "modules/progress/progress.yuck")
 (defvar open_disk "")
+(defvar disk_test_free -1)
+(defpoll root_disk_temp :interval "5s" :initial "--" "modules/disk/disk_temp.sh /")
+(defpoll tank_disk_temp :interval "5s" :initial "--" "modules/disk/disk_temp.sh /mnt/tank")
+(defpoll disk_blink_tick :interval "1s" :initial "0" "date +%s")
 
 
-(defwidget disk [mountpoint]
+(defwidget disk [mountpoint ?temp ?name]
   
-  (box :space-evenly false :orientation "v" :valign "center" :spacing 5 :class "group" :height BOX
+  (box :space-evenly false :orientation "v" :valign "center" :spacing 5
+    :class "group" :height BOX
     
-    (box :orientation "h"
-      (label  :text {mountpoint} :halign "start")
-      (box :hexpand true)
-      (label :text  {round(EWW_DISK[mountpoint].used_perc, 1) + "%"} :halign "end")
+    (overlay
+      (box :orientation "h"
+        (label  :text {name ?: mountpoint} :halign "start")
+        (box :hexpand true)
+        (label :text  {round(EWW_DISK[mountpoint].used_perc, 1) + "%"} :halign "end")
+      )
+      (label :text {(temp ?: root_disk_temp) + "°"} :halign "center" :class "disk-temp")
     )
     (box :vexpand true )
     
-    (progress_bar :percent {EWW_DISK[mountpoint].used_perc})
+    (progress_bar :percent {EWW_DISK[mountpoint].used_perc}
+      :state {(disk_test_free >= 0 ? disk_test_free : EWW_DISK[mountpoint].free) < 10737418240 ? (disk_blink_tick % 2 == 0 ? "progress-alert" : "progress-alert-dim") : ""})
     (box :vexpand true )
     
     (box   :orientation "h"

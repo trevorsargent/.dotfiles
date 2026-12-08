@@ -1,10 +1,18 @@
 (include "modules/progress/progress.yuck")
 
+(deflisten internet_ping :initial "---" "modules/ping/ping.sh 1.1.1.1")
+
 (defwidget net [iface name]
   
   (box :class "group" :orientation "v" :space-evenly false :spacing 5 :height BOX
     
-    (label :text {name} :halign "start")
+    (box :orientation "h" :space-evenly false
+      (label :text {name} :halign "start")
+      (box :hexpand true)
+      (label
+        :text {internet_ping == "---" ? "---" : "${round(internet_ping, 0)}ms"}
+        :class "caption"
+        :halign "end"))
     
     (box :vexpand true )
     (progress_bar :percent {0})

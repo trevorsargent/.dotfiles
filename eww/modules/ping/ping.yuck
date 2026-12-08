@@ -3,9 +3,9 @@
 (deflisten btwo "modules/ping/ping.sh b2")
 
 
-(deflisten rackone "modules/ping/ping.sh rship-node-01.lucid.host")
-(deflisten racktwo "modules/ping/ping.sh rship-node-02.lucid.host")
-(deflisten rackthree "modules/ping/ping.sh rship-node-03.lucid.host")
+(deflisten ping_rship_prod "modules/ping/ping.sh hrlv-rship-prod-01.lucid.host")
+(deflisten ping_rship_staging "modules/ping/ping.sh hrlv-rship-staging-01.lucid.host")
+(deflisten ping_rship_sandbox "modules/ping/ping.sh hrlv-rship-sandbox-01.lucid.host")
 
 (deflisten microone "modules/ping/ping.sh micro-001.lucid.host")
 (deflisten microtwo "modules/ping/ping.sh micro-002.lucid.host")
@@ -35,9 +35,9 @@
       (ping :name "b2" :var {btwo})
     )
     (box :orientation "v"
-      (ping :name "rack1" :var {rackone})
-      (ping :name "rack2" :var {racktwo})
-      (ping :name "rack3" :var {rackthree})
+      (ping :name "prod" :var {ping_rship_prod})
+      (ping :name "staging" :var {ping_rship_staging})
+      (ping :name "sandbox" :var {ping_rship_sandbox})
     )
     
     (box :orientation "v"

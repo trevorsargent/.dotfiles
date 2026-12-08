@@ -1,10 +1,12 @@
 (include "modules/progress/progress.yuck")
 
 (defvar show_mem true)
+(defpoll ram_blink_tick :interval "1s" :initial "0" "date +%s")
 
 
 (defwidget ram []
-  (box :space-evenly false :orientation "v" :valign "center" :spacing 5 :class "group" :height BOX
+  (box :space-evenly false :orientation "v" :valign "center" :spacing 5
+    :class "group" :height BOX
     
     (box :orientation "h"
       (label  :text "RAM" :halign "start")
@@ -13,13 +15,14 @@
     )
     (box :vexpand true )
     
-    (progress_bar :percent {EWW_RAM.used_mem_perc})
+    (progress_bar :percent {EWW_RAM.used_mem_perc}
+      :state {EWW_RAM.available_mem < 8589934592 ? (ram_blink_tick % 2 == 0 ? "progress-alert" : "progress-alert-dim") : ""})
     (box :vexpand true )
     
     (box   :orientation "h"  :space-evenly false  :hexpand true
       (label :text {round(EWW_RAM.used_mem / 1024 / 1024 / 1024, 0) + "G"}  :class "caption" )
       (box :hexpand true)
-      (label :text {round(EWW_RAM.free_mem / 1024 / 1024 / 1024, 0) + "G"} :class "caption" )
+      (label :text {round(EWW_RAM.available_mem / 1024 / 1024 / 1024, 0) + "G"} :class "caption" )
     )
     
   )

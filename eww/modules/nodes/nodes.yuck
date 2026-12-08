@@ -1,11 +1,11 @@
 
-(deflisten node1 :initial '{"up":false,"cpu":0,"mem":0,"mem_used_mib":0,"mem_total_mib":0}' "modules/nodes/nodes.sh rship-node-01.lucid.host")
-(deflisten node2 :initial '{"up":false,"cpu":0,"mem":0,"mem_used_mib":0,"mem_total_mib":0}' "modules/nodes/nodes.sh rship-node-02.lucid.host")
-(deflisten node3 :initial '{"up":false,"cpu":0,"mem":0,"mem_used_mib":0,"mem_total_mib":0}' "modules/nodes/nodes.sh rship-node-03.lucid.host")
+(deflisten rship_prod :initial '{"up":false,"cpu":0,"mem":0,"mem_used_mib":0,"mem_total_mib":0}' "modules/nodes/nodes.sh hrlv-rship-prod-01.lucid.host")
+(deflisten rship_staging :initial '{"up":false,"cpu":0,"mem":0,"mem_used_mib":0,"mem_total_mib":0}' "modules/nodes/nodes.sh hrlv-rship-staging-01.lucid.host")
+(deflisten rship_sandbox :initial '{"up":false,"cpu":0,"mem":0,"mem_used_mib":0,"mem_total_mib":0}' "modules/nodes/nodes.sh hrlv-rship-sandbox-01.lucid.host")
 
-(deflisten node1_ping :initial "---" "modules/ping/ping.sh rship-node-01.lucid.host")
-(deflisten node2_ping :initial "---" "modules/ping/ping.sh rship-node-02.lucid.host")
-(deflisten node3_ping :initial "---" "modules/ping/ping.sh rship-node-03.lucid.host")
+(deflisten rship_prod_ping :initial "---" "modules/ping/ping.sh hrlv-rship-prod-01.lucid.host")
+(deflisten rship_staging_ping :initial "---" "modules/ping/ping.sh hrlv-rship-staging-01.lucid.host")
+(deflisten rship_sandbox_ping :initial "---" "modules/ping/ping.sh hrlv-rship-sandbox-01.lucid.host")
 
 ; fixed-width value column keeps CPU/MEM readings aligned down the card
 (defwidget node_stat [name detail value]

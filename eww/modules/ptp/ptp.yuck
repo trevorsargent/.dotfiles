@@ -1,0 +1,8 @@
+(defpoll ptp_status :interval "5s"
+  :initial '{"text":"— ○","tooltip":"Checking PTP synchronization"}'
+  "python3 modules/ptp/status.py")
+
+(defwidget ptp_lock []
+  (label :hexpand true :halign "end" :class "caption" :style "padding-right: 6px;"
+    :text {ptp_status.text}
+    :tooltip {ptp_status.tooltip}))

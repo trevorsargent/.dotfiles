@@ -1,0 +1,10 @@
+(defpoll ci_status :interval "30s"
+  :initial '{"items":[{"text":"CI …","tooltip":"Checking running CI jobs","url":"https://github.com/ignition-is-go"}]}'
+  "python3 modules/ci/status.py")
+
+(defwidget ci_jobs []
+  (box :orientation "h" :space-evenly false :spacing 12 :halign "start"
+    (for item in {ci_status.items}
+      (button :class "caption" :tooltip {item.tooltip}
+        :onclick {"xdg-open '" + item.url + "'"}
+        (label :limit-width 32 :text {item.text})))))

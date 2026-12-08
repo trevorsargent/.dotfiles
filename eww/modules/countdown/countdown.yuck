@@ -1,0 +1,29 @@
+(defpoll september_8_2026_countdown
+  :interval "1m"
+  :initial "--:--:--"
+  "bash modules/countdown/countdown.sh 2026-09-08")
+
+(defpoll september_14_countdown
+  :interval "1m"
+  :initial "--:--:--"
+  "bash modules/countdown/countdown.sh")
+
+(defwidget countdown []
+  (box
+    :class "countdown"
+    :orientation "h"
+    :spacing 12
+    :hexpand true
+    :halign "fill"
+    (label
+      :class "countdown-label"
+      :hexpand true
+      :halign "center"
+      :text september_8_2026_countdown)
+    (label
+      :class "countdown-label"
+      :hexpand true
+      :halign "center"
+      :text september_14_countdown)
+  )
+)

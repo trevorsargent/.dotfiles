@@ -1,0 +1,8 @@
+(defpoll ntp_status :interval "5s"
+  :initial '{"text":"NTP …","tooltip":"Measuring clock offset"}'
+  "python3 modules/ntp/offset.py")
+
+(defwidget ntp_offset []
+  (label :hexpand true :halign "fill" :class "caption"
+    :text {ntp_status.text}
+    :tooltip {ntp_status.tooltip}))

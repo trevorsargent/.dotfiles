@@ -53,6 +53,10 @@
 (defwidget cpu_combined []
   (box :class "group" :orientation "h" :height BOX :spacing 6 :space-evenly false :valign "center"
     (all_cpus_grid)
-    (label :text "${sensors.cpu_temp}°" :valign "center" :class "compute-temp")
+    (box :orientation "v" :valign "center" :space-evenly false :spacing 4
+      (label :text "${sensors.cpu_temp}°" :tooltip "CPU temperature" :halign "end" :class "compute-temp")
+      (label :text '${liquid_temp == "--" ? "--" : round(liquid_temp, 0)}°'
+        :tooltip "Liquid temperature: ${liquid_temp}°C" :halign "end" :class "compute-temp")
+    )
   )
 )

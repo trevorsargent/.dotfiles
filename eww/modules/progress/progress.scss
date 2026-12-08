@@ -7,3 +7,13 @@
     background-color: $lightBg;
 }
 
+
+.progress.progress-alert {
+    background-color: #ff4545;
+    opacity: 1;
+}
+
+.progress.progress-alert-dim {
+    background-color: #ff4545;
+    opacity: 0.2;
+}

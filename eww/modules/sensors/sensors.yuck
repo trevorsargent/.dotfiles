@@ -1,5 +1,8 @@
 (include "modules/progress/progress.yuck")
 
+(defpoll liquid_temp :interval "5s" :initial "--"
+  "bash modules/sensors/liquid.sh")
+
 (deflisten sensors :initial '{"cpu_temp": 0, "gpu_temp": 0, "case_fan": 0}'
   "modules/sensors/sensors.sh")
 
