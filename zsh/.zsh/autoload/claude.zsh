@@ -8,3 +8,7 @@ alias marshal='marshal-shim codex-run'
 vault() {
   builtin cd "$HOME/Obsidian/SecondBrain" && claude "$@"
 }
+
+# marshal: load Marshal's development channel so Claude sessions receive
+# direct-message notifications from sibling agents.
+alias claude='claude --dangerously-load-development-channels server:marshal'
