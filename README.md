@@ -4,7 +4,9 @@ Cross-platform dotfiles: full Hyprland desktop on Arch Linux, shell + git config
 
 # one step install for arch
 
-`curl https://raw.githubusercontent.com/trevorsargent/.dotfiles/refs/heads/main/bootstrap.sh | sh`
+Pipe `bootstrap.sh` from the `main` branch into `sh`, passing this repository's clone URL, which it clones into `./.dotfiles`:
+
+`curl -fsSL <raw URL of bootstrap.sh> | sh -s -- <clone URL>`
 
 # manual install (arch or macos)
 
