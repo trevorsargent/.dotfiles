@@ -1,0 +1,10 @@
+[Unit]
+Description=Run ci-watch every 30 seconds
+
+[Timer]
+OnCalendar=*:*:00/30
+AccuracySec=1s
+Unit=ci-watch.service
+
+[Install]
+WantedBy=timers.target

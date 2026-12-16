@@ -31,6 +31,10 @@ MCP servers can't be symlinked into place, because Claude Code only reads them f
 
 Machine-specific settings go in `~/.claude/settings.local.json`; it stays untracked, same idea as `colors.local.zsh`.
 
+## ci-watch
+
+`ci-watch/` holds a user-level systemd timer that posts failed GitHub Actions runs to the Infinitary Inbox every 30 seconds. It is not a stow package and `dotsync` leaves it alone: it belongs only on the Linux computer that runs Infinitary, where `ci-watch/install.sh` installs and starts it. See `ci-watch/README.md`.
+
 # GTK Theme
 
 https://github.com/vinceliuice/Fluent-gtk-theme.git
