@@ -12,6 +12,7 @@
 (include "modules/gpu/gpu.yuck")
 (include "modules/ptp/ptp.yuck")
 (include "modules/ci/ci.yuck")
+(include "modules/weekly_usage/weekly_usage.yuck")
 
 (defwidget dock [left_output right_output]
   (box :class "dock-widget" :orientation "h" :space-evenly false :spacing 15
@@ -21,6 +22,8 @@
     (box :orientation "v" :hexpand true :space-evenly false
       (box :orientation "h" :space-evenly false :spacing 10 :style "margin-bottom: 10px;"
         (ci_jobs)
+        (box :hexpand true)
+        (weekly_usage)
         (ptp_lock)
       )
 

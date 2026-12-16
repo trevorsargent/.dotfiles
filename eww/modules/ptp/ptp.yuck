@@ -3,6 +3,7 @@
   "python3 modules/ptp/status.py")
 
 (defwidget ptp_lock []
-  (label :hexpand true :halign "end" :class "caption" :style "padding-right: 6px;"
+  ; Sign, two whole digits, decimal point, tenths, space, and lock indicator.
+  (label :width 76 :limit-width 7 :xalign 1 :class "caption" :style "padding-right: 6px;"
     :text {ptp_status.text}
     :tooltip {ptp_status.tooltip}))
