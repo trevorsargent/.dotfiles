@@ -2,7 +2,7 @@
 -- wev for finding keycodes
 
 -- hyprsplit is now a lua library (the C++ hyprpm plugin is deprecated):
--- https://github.com/shezdy/hyprsplit cloned to ~/.config/hypr/hyprsplit
+-- cloned machine-locally to ~/.config/hypr/hyprsplit
 local hs = require("hyprsplit")
 local outputs = require("conf.outputs")
 

@@ -13,10 +13,10 @@ The Lua port lives alongside the old config and is completely inert:
   startup), so under this name it does nothing.
 - `conf/*.lua` — one module per old `conf/*.conf`, loaded via `require()` from
   the entry point. Also inert until the entry point is active.
-- `~/.config/hypr/hyprsplit/` — the [hyprsplit Lua library]
-  (https://github.com/shezdy/hyprsplit), cloned machine-locally (like hyprpm
-  state, not part of this repo). It replaces the deprecated C++ hyprpm plugin:
-  `split:workspace` / `split:movetoworkspace` dispatchers become
+- `~/.config/hypr/hyprsplit/` — the hyprsplit Lua library, cloned
+  machine-locally (like hyprpm state, not part of this repo). It replaces the
+  deprecated C++ hyprpm plugin: `split:workspace` / `split:movetoworkspace`
+  dispatchers become
   `hs.dsp.focus({ workspace = n })` / `hs.dsp.window.move({ workspace = n })`,
   and the `plugin { hyprsplit { ... } }` block becomes `hs.config({ ... })`.
 
@@ -51,10 +51,10 @@ the Lua config has proven itself.
 ## Fresh machine note
 
 On a new Arch box the hyprsplit library must exist before the Lua config's
-first start: `git clone https://github.com/shezdy/hyprsplit
-~/.config/hypr/hyprsplit`. Once the migration is proven, this belongs in
-`install.sh` (replacing the hyprpm plugin instructions) and the old
-`conf/*.conf` files + `hyprland.conf` can be deleted.
+first start: clone it into `~/.config/hypr/hyprsplit`. Once the migration is
+proven, this belongs in `install.sh` (replacing the hyprpm plugin
+instructions) and the old `conf/*.conf` files + `hyprland.conf` can be
+deleted.
 
 ## Validation done at staging time
 
