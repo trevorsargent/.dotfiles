@@ -156,7 +156,7 @@ def main():
     w(os.path.join(root, "CLAUDE.md"), textwrap.dedent(f"""\
         # {name}
 
-        Rust workspace built on the [myko](https://github.com/ignition-is-go/myko)
+        Rust workspace built on the [myko](https://crates.io/crates/myko)
         framework (crates.io: `myko`, `myko-server`, `myko-leptos`).
 
         ## Gotchas
@@ -181,9 +181,9 @@ def main():
     w(os.path.join(root, "README.md"), textwrap.dedent(f"""\
         # {name}
 
-        A Rust workspace built on the [myko](https://github.com/ignition-is-go/myko)
+        A Rust workspace built on the [myko](https://crates.io/crates/myko)
         reactive-entity framework, task-tracked with
-        [levi](https://github.com/ignition-is-go/levi) and built with
+        [levi](https://crates.io/crates/levi) and built with
         [cargo-flux](https://crates.io/crates/cargo-flux).
 
         ## Crates
@@ -560,7 +560,7 @@ def main():
             serde_json = {{ workspace = true }}
             # Optional design system + pane manager used by levi-dash:
             #   pulse-leptos-ui = "0.9"   # crates.io — BaseStyle + tokens
-            #   mullion = {{ git = "https://github.com/ignition-is-go/mullion", branch = "main" }}
+            #   mullion = {{ git = "<mullion git URL>", branch = "main" }}
             # NOTE: `mullion` MUST stay a git dependency. The `mullion` name on
             # crates.io belongs to an unrelated terminal-UI crate; a version spec
             # here would silently pull the wrong library.

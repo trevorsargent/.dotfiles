@@ -4,7 +4,9 @@ Cross-platform dotfiles: full Hyprland desktop on Arch Linux, shell + git config
 
 # one step install for arch
 
-`curl https://raw.githubusercontent.com/trevorsargent/.dotfiles/refs/heads/main/bootstrap.sh | sh`
+Pipe `bootstrap.sh` from the `main` branch into `sh`, passing this repository's clone URL, which it clones into `./.dotfiles`:
+
+`curl -fsSL <raw URL of bootstrap.sh> | sh -s -- <clone URL>`
 
 # manual install (arch or macos)
 
@@ -31,13 +33,15 @@ MCP servers can't be symlinked into place, because Claude Code only reads them f
 
 Machine-specific settings go in `~/.claude/settings.local.json`; it stays untracked, same idea as `colors.local.zsh`.
 
+Plugin marketplaces aren't synced, because each one's source names a repository. `settings.json` enables the plugins by id; on a new machine, add each marketplace once with `claude plugin marketplace add --scope local <source>`, then `claude plugin install <plugin>@<marketplace>`. Without `--scope local`, the command also writes the source into `settings.json`, which is this repository.
+
 ## ci-watch
 
 `ci-watch/` holds a user-level systemd timer that posts failed GitHub Actions runs to the Infinitary Inbox every 30 seconds. It is not a stow package and `dotsync` leaves it alone: it belongs only on the Linux computer that runs Infinitary, where `ci-watch/install.sh` installs and starts it. See `ci-watch/README.md`.
 
 # GTK Theme
 
-https://github.com/vinceliuice/Fluent-gtk-theme.git
+Fluent GTK theme (`Fluent-gtk-theme`)
 
 # Requirements
 
@@ -47,6 +51,4 @@ zoxide, fzf
 
 ### Hyprland Plugins
 
-hyprpm update
-hyprpm add https://github.com/shezdy/hyprsplit
-hyprpm enable hyprsplit
+hyprsplit is a Lua library, not a hyprpm plugin: clone it into `~/.config/hypr/hyprsplit` before the first Hyprland start (see `hypr/LUA-MIGRATION.md`).

@@ -33,6 +33,8 @@ The `claude` package is the one exception worth knowing about: `~/.claude` inter
 
 **MCP servers are the exception to the exception.** Claude Code reads them only from `~/.claude.json` — putting `mcpServers` in `settings.json` silently does nothing, and the server won't register. Since `~/.claude.json` is machine-local state that must not be synced, each server instead gets a definition file at `claude/.claude/mcp/<name>.json` holding just its JSON object, and `install.sh`'s `register_mcp_servers` applies them with `claude mcp add-json -s user`. It's idempotent (`claude mcp get` exits non-zero only when a server is missing) and needs no JSON parser, so it works on a bare macOS box. Adding a server means dropping in a new file there — not editing `settings.json`. `install.sh` runs `mkdir -p ~/.claude/skills` first so stow links those entries individually rather than folding the whole tree into one symlink — folding would route Claude Code's runtime writes into this repo. Never add `projects/`, `jobs/`, `plugins/`, or `.credentials.json` (the `.gitignore` guards these). Machine-specific overrides go in `~/.claude/settings.local.json`, which stays untracked — the same split as `*.local.zsh`.
 
+**Plugin marketplaces stay out of `settings.json`.** A marketplace's source is a repository, so `settings.json` holds only the `enabledPlugins` ids and each machine registers the marketplace itself with `claude plugin marketplace add --scope local <source>` before `claude plugin install`. The registration lands in `~/.claude/plugins/` either way; the default user scope would also write the source into `settings.json`, which is this repo.
+
 ## Architecture
 
 ### Modular Structure
@@ -47,7 +49,7 @@ Each top-level directory is an independent Stow package containing configuration
   - Split configs: `monitor.conf`, `binds.conf`, `autostart.conf`, `general.conf`, `decoration.conf`, `animations.conf`, `windowrules.conf`, `input.conf`, `cursor.conf`, `environments.conf`
   - `scripts/` - Helper scripts for app launching, window switching
 - **Background**: solid black everywhere — desktop via `misc:background_color` in `conf/misc.conf` (no wallpaper daemon), lock screen via `background { color }` in `hyprlock.conf`
-- **Plugins**: Uses `hyprsplit` — since the Lua migration it's a Lua library (`git clone https://github.com/shezdy/hyprsplit ~/.config/hypr/hyprsplit`, machine-local), not a hyprpm plugin
+- **Plugins**: Uses `hyprsplit` — since the Lua migration it's a Lua library cloned machine-locally into `~/.config/hypr/hyprsplit`, not a hyprpm plugin
 - **Bindings**: Includes custom PS4 controller bindings in `conf/binds.lua`
 - **Lua config (active)**: `hyprland.lua` + `conf/*.lua` is the live config — Hyprland prefers it over `hyprland.conf` at startup. Config edits go in the `.lua` files. The old `hyprland.conf` + `conf/*.conf` are kept only as rollback fallback (see `hypr/LUA-MIGRATION.md`) and can be deleted once the Lua config has proven itself.
 
@@ -91,14 +93,14 @@ Each top-level directory is an independent Stow package containing configuration
 
 **Core dependencies**:
 - Hyprland, stow, zoxide
-- Hyprland plugins: hyprsplit (via `hyprpm add https://github.com/shezdy/hyprsplit`)
+- Hyprland plugins: hyprsplit, as a Lua library cloned into `~/.config/hypr/hyprsplit`
 
 **Dev tools** (configured in zsh):
 - Node.js/pnpm (npm is aliased to pnpm), bun, deno, go, pyenv, nvm
 - zoxide (cd replacement), fzf (fuzzy finder integration with `fcd`, `cc` aliases)
 
 **Optional**:
-- GTK Theme: Fluent-gtk-theme (https://github.com/vinceliuice/Fluent-gtk-theme.git)
+- GTK Theme: Fluent-gtk-theme
 
 ## Important Patterns
 
@@ -109,3 +111,5 @@ Each top-level directory is an independent Stow package containing configuration
 **Hyprland config changes**: Edit the appropriate config file in `hypr/conf/` rather than the main `hyprland.conf`
 
 **Machine-specific settings**: Use `*.local.zsh` files (gitignored) for secrets or local overrides
+
+**Repository names**: Committed files name no repositories or organizations — no owner/name pairs, repository URLs or organization names, this repository's own included. Keep them in local configuration that isn't committed (as `ci-watch` and the eww CI widget do), and refer to public projects by name
