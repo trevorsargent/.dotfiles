@@ -33,6 +33,8 @@ Machine-specific settings go in `~/.claude/settings.local.json`; it stays untrac
 
 ## ci-watch
 
+Plugin marketplaces aren't synced, because each one's source names a repository. `settings.json` enables the plugins by id; on a new machine, add each marketplace once with `claude plugin marketplace add --scope local <source>`, then `claude plugin install <plugin>@<marketplace>`. Without `--scope local`, the command also writes the source into `settings.json`, which is this repository.
+
 `ci-watch/` holds a user-level systemd timer that posts failed GitHub Actions runs to the Infinitary Inbox every 30 seconds. It is not a stow package and `dotsync` leaves it alone: it belongs only on the Linux computer that runs Infinitary, where `ci-watch/install.sh` installs and starts it. See `ci-watch/README.md`.
 
 # GTK Theme

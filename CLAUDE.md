@@ -33,6 +33,8 @@ The `claude` package is the one exception worth knowing about: `~/.claude` inter
 
 **MCP servers are the exception to the exception.** Claude Code reads them only from `~/.claude.json` — putting `mcpServers` in `settings.json` silently does nothing, and the server won't register. Since `~/.claude.json` is machine-local state that must not be synced, each server instead gets a definition file at `claude/.claude/mcp/<name>.json` holding just its JSON object, and `install.sh`'s `register_mcp_servers` applies them with `claude mcp add-json -s user`. It's idempotent (`claude mcp get` exits non-zero only when a server is missing) and needs no JSON parser, so it works on a bare macOS box. Adding a server means dropping in a new file there — not editing `settings.json`. `install.sh` runs `mkdir -p ~/.claude/skills` first so stow links those entries individually rather than folding the whole tree into one symlink — folding would route Claude Code's runtime writes into this repo. Never add `projects/`, `jobs/`, `plugins/`, or `.credentials.json` (the `.gitignore` guards these). Machine-specific overrides go in `~/.claude/settings.local.json`, which stays untracked — the same split as `*.local.zsh`.
 
+**Plugin marketplaces stay out of `settings.json`.** A marketplace's source is a repository, so `settings.json` holds only the `enabledPlugins` ids and each machine registers the marketplace itself with `claude plugin marketplace add --scope local <source>` before `claude plugin install`. The registration lands in `~/.claude/plugins/` either way; the default user scope would also write the source into `settings.json`, which is this repo.
+
 ## Architecture
 
 ### Modular Structure
