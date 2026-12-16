@@ -23,6 +23,7 @@ import os
 import tempfile
 import unittest
 from datetime import datetime
+from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location("ci_watch", os.path.join(HERE, "ci_watch.py"))
@@ -331,15 +332,31 @@ class TheGitHubConnection(unittest.TestCase):
         self.assertEqual(conn.sent[0][2]["If-None-Match"], self.ETAG)
         self.assertEqual(github.limits["core"], (4899, 1797446819.0))
 
-    def test_a_rate_limit_answer_pauses_until_the_reset(self):
+    RESET = 1797446819.0
+
+    def paused_at(self, now):
+        """The pause a rate-limited answer gives when this computer's clock reads now.
+
+        The reset GitHub sends is a wall-clock time, so the clock is pinned: read
+        unpinned, the reset case starts failing once the real clock passes it."""
         conn = Connection(
             403,
             {"X-RateLimit-Remaining": "0", "X-RateLimit-Reset": "1797446819", "X-RateLimit-Resource": "core"},
         )
         github = cw.GitHub("token", connect=lambda: conn)
-        with self.assertRaises(cw.Paused) as caught:
+        with mock.patch.object(cw.time, "time", return_value=now), self.assertRaises(cw.Paused) as caught:
             github.request("GET", self.PATH)
-        self.assertEqual((caught.exception.resource, caught.exception.until), ("core", 1797446819.0))
+        return caught.exception
+
+    def test_a_rate_limit_answer_pauses_until_the_reset(self):
+        pause = self.paused_at(self.RESET - 600)
+        self.assertEqual((pause.resource, pause.until), ("core", self.RESET))
+
+    def test_a_reset_already_passed_still_pauses_a_minute(self):
+        # This computer's clock running ahead of GitHub's must not turn a
+        # rate-limited answer into an immediate re-read.
+        pause = self.paused_at(self.RESET + 300)
+        self.assertEqual((pause.resource, pause.until), ("core", self.RESET + 360))
 
     def test_a_refused_login_is_trouble(self):
         github = cw.GitHub("token", connect=lambda: Connection(401, {}))
