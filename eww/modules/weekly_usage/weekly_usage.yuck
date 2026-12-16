@@ -1,0 +1,14 @@
+(defpoll weekly_usage_status :interval "5m" :initial "[]"
+  "python3 modules/weekly_usage/status.py")
+
+(defwidget weekly_usage []
+  (box :orientation "h" :space-evenly false :spacing 8 :valign "center"
+    (for meter in weekly_usage_status
+      (box :orientation "h" :space-evenly false :spacing 4 :tooltip {meter.tooltip}
+        (label :class "caption" :text {meter.name})
+        (box :orientation "v" :space-evenly false :spacing 2 :valign "center"
+          :visible {meter.available}
+          (progress :class "weekly-usage time" :width 58 :value {meter.elapsed})
+          (progress :class {meter.ahead ? "weekly-usage used ahead" : "weekly-usage used"}
+            :width 58 :value {meter.used}))
+        (label :class "caption" :text "—" :visible {!meter.available})))))

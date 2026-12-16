@@ -1,0 +1,22 @@
+.weekly-usage {
+    trough, progress {
+        min-height: 3px;
+        border-radius: 2px;
+    }
+
+    trough {
+        background-color: rgba(255, 255, 255, 0.22);
+    }
+
+    &.time progress {
+        background-color: rgba(255, 255, 255, 0.55);
+    }
+
+    &.used progress {
+        background-color: #83c8a2;
+    }
+
+    &.ahead progress {
+        background-color: #efa867;
+    }
+}
