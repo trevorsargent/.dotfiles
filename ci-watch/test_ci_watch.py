@@ -35,16 +35,16 @@ with open(os.path.join(HERE, "testdata", "runs.json")) as handle:
 with open(os.path.join(HERE, "testdata", "repos.json")) as handle:
     REPOS_ANSWER = json.load(handle)
 
-LOGIN = "trevorsargent"
-ORG = "ignition-is-go"
-SETTINGS = cw.Settings({})
-SERVICE_MAIN = "service-49831433369"  # push to main by the release bot
-SERVICE_OURS = "service-49728564040"  # our pull request branch
-SERVICE_RERUN = "service-49652424182"  # our pull request branch, attempt 2
-UI_KIT_PR = "ui-kit-49854874525"  # our branch with ui-kit PR #13
-THEIR_PR = "shared-actions-43497068601"  # a Dependabot branch re-run by a teammate
-FORK_PR = "daemon-46804825598"  # a pull request from a fork
-DEPENDABOT_JOB = "control-panel-41933600445"  # Dependabot's update job on master
+LOGIN = "example-user"
+ORG = "example-org"
+SETTINGS = cw.Settings({"ORG": ORG})
+SERVICE_MAIN = "repo-11-49831433369"  # push to main by the release bot
+SERVICE_OURS = "repo-11-49728564040"  # our pull request branch
+SERVICE_RERUN = "repo-11-49652424182"  # our pull request branch, attempt 2
+UI_KIT_PR = "repo-14-49854874525"  # our branch with repo-14 PR #13
+THEIR_PR = "repo-12-43497068601"  # a Dependabot branch re-run by a example-teammate
+FORK_PR = "repo-04-46804825598"  # a pull request from a fork
+DEPENDABOT_JOB = "repo-03-41933600445"  # Dependabot's update job on master
 RECEIPT = {"event": "ev-1", "recorded": True, "listening": 1}
 
 
@@ -141,7 +141,7 @@ class WhichFailuresArePosted(unittest.TestCase):
 class EachFailurePostsOnce(unittest.TestCase):
     def setUp(self):
         self.github = Answering()
-        self.github.set_list("service", "failure", [run(SERVICE_MAIN), run(SERVICE_OURS), run(THEIR_PR)])
+        self.github.set_list("repo-11", "failure", [run(SERVICE_MAIN), run(SERVICE_OURS), run(THEIR_PR)])
         self.inbox = Inbox()
         self.now = at(RUNS[SERVICE_MAIN]["updated_at"]) + 20
         self.state = fresh_state(at(RUNS[SERVICE_OURS]["updated_at"]) - 60)
@@ -151,8 +151,8 @@ class EachFailurePostsOnce(unittest.TestCase):
         tick(self.now, self.state, self.poll, self.github, self.inbox)
         self.assertEqual(len(self.inbox.posts), 1)
         words, rid = self.inbox.posts[0]
-        self.assertIn("/service/actions/runs/49831433369", words)
-        self.assertIn("/service/actions/runs/49728564040", words)
+        self.assertIn("/repo-11/actions/runs/49831433369", words)
+        self.assertIn("/repo-11/actions/runs/49728564040", words)
         self.assertNotIn("43497068601", words)
         self.assertEqual(self.state["pending"], [])
 
@@ -176,9 +176,9 @@ class EachFailurePostsOnce(unittest.TestCase):
     def test_a_failed_rerun_posts_again(self):
         first = run(SERVICE_RERUN, run_attempt=1, updated_at=RUNS[SERVICE_RERUN]["created_at"])
         state = fresh_state(at(first["updated_at"]) - 60)
-        self.github.set_list("service", "failure", [first])
+        self.github.set_list("repo-11", "failure", [first])
         tick(at(first["updated_at"]) + 20, state, self.poll, self.github, self.inbox)
-        self.github.set_list("service", "failure", [run(SERVICE_RERUN)])
+        self.github.set_list("repo-11", "failure", [run(SERVICE_RERUN)])
         tick(at(RUNS[SERVICE_RERUN]["updated_at"]) + 20, state, self.poll, self.github, self.inbox)
         self.assertEqual(len(self.inbox.posts), 2)
         self.assertIn("attempt 2", self.inbox.posts[1][0])
@@ -214,10 +214,10 @@ class TheNoteSaysWhatFailed(unittest.TestCase):
         words = cw.compose_notes([failure], LOGIN)[0]["words"]
         self.assertEqual(
             words.splitlines()[1],
-            "- ignition-is-go/ui-kit on branch feat/parity, ui-kit PR #13, commit d863902 "
+            "- example-org/repo-14 on branch feat/parity, repo-14 PR #13, commit d863902 "
             '("build(web): refresh the example lock file"), '
-            'pull_request by trevorsargent. "CI" run 151 failed: '
-            "https://github.com/ignition-is-go/ui-kit/actions/runs/49854874525",
+            'pull_request by example-user. "CI" run 151 failed: '
+            "https://github.com/example-org/repo-14/actions/runs/49854874525",
         )
 
     def test_a_workflow_that_could_not_start_says_so(self):
@@ -241,32 +241,32 @@ class ReadingStaysInsideTheRateLimit(unittest.TestCase):
             for name, _ in cw.due_reads(listed, now + n * cw.TICK, SETTINGS):
                 counts[name] = counts.get(name, 0) + 1
         # Pushed 30 minutes before the capture: every run, both conclusions.
-        self.assertEqual(counts["ui-kit"], 120)
+        self.assertEqual(counts["repo-14"], 120)
         # Pushed 16 hours before: every 2 minutes, 4 runs apart.
-        self.assertEqual(counts["daemon"], 30)
+        self.assertEqual(counts["repo-04"], 30)
         # Last pushed in November: every 30 minutes.
-        self.assertEqual(counts["layout"], 2)
+        self.assertEqual(counts["repo-08"], 2)
 
     def test_archived_and_ignored_repositories_are_not_read(self):
         listed = repos()
-        listed["layout"]["archived"] = True
-        settings = cw.Settings({"REPOS_IGNORE": "ui-kit", "COLD_MINUTES": "0.5"})
+        listed["repo-08"]["archived"] = True
+        settings = cw.Settings({"ORG": ORG, "REPOS_IGNORE": "repo-14", "COLD_MINUTES": "0.5"})
         names = {name for name, _ in cw.due_reads(listed, REPOS_ANSWER["captured_at"], settings)}
-        self.assertNotIn("layout", names)
-        self.assertNotIn("ui-kit", names)
-        self.assertIn("service", names)
+        self.assertNotIn("repo-08", names)
+        self.assertNotIn("repo-14", names)
+        self.assertIn("repo-11", names)
 
     def test_a_list_is_asked_again_with_its_etag_and_only_read(self):
         github = Answering()
-        github.set_list("service", "failure", [run(SERVICE_MAIN)])
+        github.set_list("repo-11", "failure", [run(SERVICE_MAIN)])
         inbox = Inbox()
         state, poll = fresh_state(0), {}
         now = at(RUNS[SERVICE_MAIN]["updated_at"]) + 20
         tick(now, state, poll, github, inbox)
         sent = len(github.requests)
         tick(now + 30, state, poll, github, inbox)
-        again = [r for r in github.requests[sent:] if r[1] == cw.runs_path(ORG, "service", "failure")]
-        self.assertEqual(again, [("GET", "/repos/ignition-is-go/service/actions/runs?status=failure&per_page=10", github.lists[again[0][1]][0])])
+        again = [r for r in github.requests[sent:] if r[1] == cw.runs_path(ORG, "repo-11", "failure")]
+        self.assertEqual(again, [("GET", "/repos/example-org/repo-11/actions/runs?status=failure&per_page=10", github.lists[again[0][1]][0])])
         self.assertEqual({method for method, path, _ in github.requests if path != "/graphql"}, {"GET"})
 
     def test_reading_pauses_when_few_requests_are_left(self):
@@ -311,7 +311,7 @@ class Connection:
 
 
 class TheGitHubConnection(unittest.TestCase):
-    PATH = "/repos/ignition-is-go/service/actions/runs?status=failure&per_page=10"
+    PATH = "/repos/example-org/repo-11/actions/runs?status=failure&per_page=10"
     ETAG = 'W/"831e09893152b5321ba52febed3aa4061c8dc2d241d21beeeb7eb6a298ad7c9a"'
 
     def test_it_sends_the_etag_and_reads_a_304_as_nothing_new(self):
@@ -360,6 +360,30 @@ class TroubleReadingGitHub(unittest.TestCase):
         self.assertIn("for 30 minutes: gh has no usable login", inbox.posts[0][0])
         cw.step(start + 121 * cw.TICK, SETTINGS, state, poll, lambda: Answering(), inbox, float("inf"))
         self.assertNotIn("trouble", poll)
+
+
+class TheOrganizationComesFromTheLocalConfig(unittest.TestCase):
+    """The organization is set only in the installed copy, which is not committed."""
+
+    def test_the_organization_is_read_from_the_local_config(self):
+        with tempfile.TemporaryDirectory() as folder:
+            conf = os.path.join(folder, "ci-watch.conf")
+            with open(conf, "w") as handle:
+                handle.write(f"ORG={ORG}\n")
+            self.assertEqual(cw.read_settings(conf).org, ORG)
+
+    def test_a_config_without_an_organization_is_refused_by_name(self):
+        with tempfile.TemporaryDirectory() as folder:
+            conf = os.path.join(folder, "ci-watch.conf")
+            with open(conf, "w") as handle:
+                handle.write("HOT_HOURS=6\n")
+            with self.assertRaises(cw.Trouble) as caught:
+                cw.read_settings(conf)
+            self.assertIn(conf, str(caught.exception))
+
+    def test_the_committed_template_alone_cannot_run(self):
+        with self.assertRaises(cw.Trouble):
+            cw.read_settings(os.path.join(HERE, "ci-watch.conf"))
 
 
 class CommandLine(unittest.TestCase):
