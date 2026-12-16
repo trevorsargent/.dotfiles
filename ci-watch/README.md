@@ -59,7 +59,9 @@ Install or update with `./install.sh`.
 ## Settings
 
 Edit `~/.config/ci-watch/ci-watch.conf`. It is read on every run, so a change
-applies within 30 seconds with no reload. `ci-watch --check` prints the
+applies within 30 seconds with no reload. Set `ORG` there to the GitHub
+organization to read: the committed copy leaves it blank, and ci-watch logs
+an error and posts nothing until it is set. `ci-watch --check` prints the
 settings it reads, which repositories it reads how often, the failures it
 would post and the rate limit left, without posting or saving anything.
 

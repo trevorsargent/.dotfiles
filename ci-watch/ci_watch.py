@@ -62,7 +62,7 @@ SEEN_DAYS = 3
 LINES_PER_NOTE = 10
 
 DEFAULTS = {
-    "ORG": "ignition-is-go",
+    "ORG": "",
     "HOT_HOURS": "6",
     "WARM_DAYS": "14",
     "WARM_MINUTES": "2",
@@ -611,7 +611,7 @@ def log(level, words):
     print(f"{prefix}{words}", file=sys.stderr, flush=True)
 
 
-NOTICE, WARNING = 5, 4
+NOTICE, WARNING, ERROR = 5, 4, 3
 
 
 def load_json(path, fallback):
@@ -654,9 +654,12 @@ def paths():
 def read_settings(conf_path):
     try:
         with open(conf_path) as handle:
-            return Settings(parse_conf(handle.read()))
+            settings = Settings(parse_conf(handle.read()))
     except FileNotFoundError:
-        return Settings({})
+        settings = Settings({})
+    if not settings.org:
+        raise Trouble(f"ORG is not set in {conf_path}; set it to the GitHub organization to read")
+    return settings
 
 
 def load_state(path, now):
@@ -747,7 +750,11 @@ def main(argv):
             return 0  # another run is still going and does this run's work
         now = time.time()
         deadline = time.monotonic() + READ_BUDGET
-        settings = read_settings(where["conf"])
+        try:
+            settings = read_settings(where["conf"])
+        except Trouble as error:
+            log(ERROR, f"ci-watch: {error}")
+            return 1
         state, fresh = load_state(where["state"], now)
         poll = load_json(where["poll"], {})
         if not isinstance(poll, dict):
