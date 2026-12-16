@@ -11,12 +11,22 @@ codex() {
     local arg
     for arg in "$@"; do
         case "$arg" in
-            exec|e|review|login|logout|mcp|plugin|mcp-server|app-server|remote-control|completion|update|doctor|sandbox|debug|apply|a|archive|delete|unarchive|cloud|exec-server|features|help|-h|--help|-V|--version|--remote|--remote=*)
+            exec|e|review|login|logout|mcp|plugin|mcp-server|app-server|remote-control|completion|update|doctor|sandbox|debug|apply|a|archive|delete|unarchive|cloud|exec-server|features|help|-h|--help|-V|--version|--remote|--remote=*|--no-daemon)
                 command codex "$@"
                 return $?
                 ;;
         esac
     done
 
-    MARSHAL_CODEX_BIN="$(whence -p codex)" command marshal-shim codex-run "$@"
+    local bin="$(whence -p codex)"
+    # The 0.177.4 shared daemon stalls on turn two. Keep Marshal on a
+    # private server until the standalone installation changes version.
+    if [[ ${bin:A} == */releases/0.177.4-x86_64-unknown-linux-musl/bin/codex ]]; then
+        local previous="${bin:A:h:h:h}/0.177.3-x86_64-unknown-linux-musl/bin/codex"
+        if [[ -x $previous ]]; then
+            MARSHAL_CODEX_BIN="$previous" command marshal-shim codex-run -c check_for_update_on_startup=false "$@"
+            return $?
+        fi
+    fi
+    MARSHAL_CODEX_BIN="$bin" command marshal-shim codex-run "$@"
 }
