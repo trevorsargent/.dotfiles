@@ -36,7 +36,7 @@ The `claude` package is the one exception worth knowing about: `~/.claude` inter
 ## Architecture
 
 ### Modular Structure
-Each top-level directory is an independent Stow package containing configuration for one application.
+Each top-level directory is an independent Stow package containing configuration for one application. The one exception is `ci-watch/`, which `sync.sh` never stows (see below).
 
 ### Key Components
 
@@ -69,6 +69,11 @@ Each top-level directory is an independent Stow package containing configuration
   - Modules include: aliases, colors, prompt, tool configs (node, pnpm, bun, deno, go, pyenv, nvm, homebrew, zoxide, etc.)
 - **Customization**: Create `*.local.zsh` files (gitignored) for machine-specific overrides
   - Example: `colors.local.zsh` to override color scheme from `colors.base.zsh`
+
+#### ci-watch (GitHub Actions failures → Infinitary Inbox)
+- **Location**: `ci-watch/` — not a stow package and not in `sync.sh`'s lists. It runs only on the Linux computer where Infinitary runs, so `ci-watch/install.sh` copies it into `~/.local/bin` and `~/.config/systemd/user` and enables `ci-watch.timer` there
+- **What it does**: every 30 seconds, reads one organization's failed Actions runs through the gh login (read-only, ETag-conditional requests) and posts new failures on a default branch, or started by the gh account, with `infinitary-axi note`
+- **Testing**: `cd ci-watch && python3 -m unittest -v test_ci_watch.py`; `ci-watch --check` reads live without posting; rerun `./install.sh` after editing
 
 ## Development Workflow
 

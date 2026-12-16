@@ -1,0 +1,144 @@
+{
+ "captured_at": 1797444245,
+ "data": {
+  "viewer": {
+   "login": "trevorsargent"
+  },
+  "organization": {
+   "repositories": {
+    "pageInfo": {
+     "hasNextPage": false,
+     "endCursor": null
+    },
+    "nodes": [
+     {
+      "name": "docs",
+      "pushedAt": "2026-12-16T17:34:13Z",
+      "isArchived": false,
+      "isDisabled": false,
+      "defaultBranchRef": {
+       "name": "main"
+      }
+     },
+     {
+      "name": "ui-kit",
+      "pushedAt": "2026-12-16T17:07:01Z",
+      "isArchived": false,
+      "isDisabled": false,
+      "defaultBranchRef": {
+       "name": "main"
+      }
+     },
+     {
+      "name": "service",
+      "pushedAt": "2026-12-16T16:58:55Z",
+      "isArchived": false,
+      "isDisabled": false,
+      "defaultBranchRef": {
+       "name": "main"
+      }
+     },
+     {
+      "name": "cli",
+      "pushedAt": "2026-12-16T15:47:37Z",
+      "isArchived": false,
+      "isDisabled": false,
+      "defaultBranchRef": {
+       "name": "main"
+      }
+     },
+     {
+      "name": "website",
+      "pushedAt": "2026-12-16T15:22:53Z",
+      "isArchived": false,
+      "isDisabled": false,
+      "defaultBranchRef": {
+       "name": "main"
+      }
+     },
+     {
+      "name": "sdk",
+      "pushedAt": "2026-12-16T12:16:50Z",
+      "isArchived": false,
+      "isDisabled": false,
+      "defaultBranchRef": {
+       "name": "main"
+      }
+     },
+     {
+      "name": "daemon",
+      "pushedAt": "2026-12-16T02:26:29Z",
+      "isArchived": false,
+      "isDisabled": false,
+      "defaultBranchRef": {
+       "name": "main"
+      }
+     },
+     {
+      "name": "infra",
+      "pushedAt": "2026-12-16T01:51:14Z",
+      "isArchived": false,
+      "isDisabled": false,
+      "defaultBranchRef": {
+       "name": "main"
+      }
+     },
+     {
+      "name": "plugins",
+      "pushedAt": "2026-12-10T07:19:08Z",
+      "isArchived": false,
+      "isDisabled": false,
+      "defaultBranchRef": {
+       "name": "main"
+      }
+     },
+     {
+      "name": "bench",
+      "pushedAt": "2026-12-07T12:57:11Z",
+      "isArchived": false,
+      "isDisabled": false,
+      "defaultBranchRef": {
+       "name": "main"
+      }
+     },
+     {
+      "name": "shared-actions",
+      "pushedAt": "2026-12-05T19:46:23Z",
+      "isArchived": false,
+      "isDisabled": false,
+      "defaultBranchRef": {
+       "name": "main"
+      }
+     },
+     {
+      "name": "examples",
+      "pushedAt": "2026-11-24T16:48:08Z",
+      "isArchived": false,
+      "isDisabled": false,
+      "defaultBranchRef": {
+       "name": "master"
+      }
+     },
+     {
+      "name": "layout",
+      "pushedAt": "2026-11-19T23:31:37Z",
+      "isArchived": false,
+      "isDisabled": false,
+      "defaultBranchRef": {
+       "name": "main"
+      }
+     },
+     {
+      "name": "tools",
+      "pushedAt": "2026-11-18T19:58:35Z",
+      "isArchived": false,
+      "isDisabled": false,
+      "defaultBranchRef": {
+       "name": "main"
+      }
+     }
+    ]
+   }
+  }
+ }
+}

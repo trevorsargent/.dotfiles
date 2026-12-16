@@ -1,0 +1,15 @@
+[Unit]
+Description=Post failed GitHub Actions runs to the Infinitary Inbox
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/ci-watch
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+Nice=19
+IOSchedulingClass=idle
+UMask=0077
+NoNewPrivileges=yes
+TimeoutStartSec=25s
+# Runs every 30 seconds: drop the manager's per-run "Starting"/"Finished" lines
+# (info) and keep the script's notices, warnings and errors.
+LogLevelMax=notice

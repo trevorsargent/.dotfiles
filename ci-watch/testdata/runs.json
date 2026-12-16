@@ -1,0 +1,258 @@
+{
+ "control-panel-41933600445": {
+  "actor": {
+   "login": "dependabot[bot]"
+  },
+  "conclusion": "failure",
+  "created_at": "2026-11-04T23:25:29Z",
+  "event": "dynamic",
+  "head_branch": "master",
+  "head_commit": {
+   "message": "fix(api): fix mutations and parse results as json"
+  },
+  "head_repository": {
+   "full_name": "ignition-is-go/control-panel"
+  },
+  "head_sha": "0edf69d6800ac6c44eccd23ca631e4c97e1f9a91",
+  "html_url": "https://github.com/ignition-is-go/control-panel/actions/runs/41933600445",
+  "id": 41933600445,
+  "name": "pip in /. for pyasn1 - Update #1681799045",
+  "pull_requests": [],
+  "repository": {
+   "full_name": "ignition-is-go/control-panel",
+   "name": "control-panel"
+  },
+  "run_attempt": 1,
+  "run_number": 39,
+  "status": "completed",
+  "triggering_actor": {
+   "login": "dependabot[bot]"
+  },
+  "updated_at": "2026-11-04T23:26:14Z"
+ },
+ "daemon-46804825598": {
+  "actor": {
+   "login": "fork-author"
+  },
+  "conclusion": "failure",
+  "created_at": "2026-12-02T03:44:51Z",
+  "event": "pull_request",
+  "head_branch": "feat/launch-api-switch",
+  "head_commit": {
+   "message": "feat(daemon): add a setting to turn the launch API off"
+  },
+  "head_repository": {
+   "full_name": "fork-author/daemon"
+  },
+  "head_sha": "854a66e9e60e34aab31e1fb12195d17e563deb34",
+  "html_url": "https://github.com/ignition-is-go/daemon/actions/runs/46804825598",
+  "id": 46804825598,
+  "name": "CI",
+  "pull_requests": [],
+  "repository": {
+   "full_name": "ignition-is-go/daemon",
+   "name": "daemon"
+  },
+  "run_attempt": 1,
+  "run_number": 598,
+  "status": "completed",
+  "triggering_actor": {
+   "login": "fork-author"
+  },
+  "updated_at": "2026-12-09T16:10:24Z"
+ },
+ "layout-42728855470": {
+  "actor": {
+   "login": "teammate"
+  },
+  "conclusion": "failure",
+  "created_at": "2026-11-10T00:30:43Z",
+  "event": "push",
+  "head_branch": "main",
+  "head_commit": {
+   "message": "ci: route remaining jobs to self-hosted runners (#25)"
+  },
+  "head_repository": {
+   "full_name": "ignition-is-go/layout"
+  },
+  "head_sha": "9017e623cf27966f3e5f659c0f6f28915a670067",
+  "html_url": "https://github.com/ignition-is-go/layout/actions/runs/42728855470",
+  "id": 42728855470,
+  "name": "CI",
+  "pull_requests": [],
+  "repository": {
+   "full_name": "ignition-is-go/layout",
+   "name": "layout"
+  },
+  "run_attempt": 2,
+  "run_number": 34,
+  "status": "completed",
+  "triggering_actor": {
+   "login": "trevorsargent"
+  },
+  "updated_at": "2026-11-11T02:58:17Z"
+ },
+ "service-49652424182": {
+  "actor": {
+   "login": "trevorsargent"
+  },
+  "conclusion": "failure",
+  "created_at": "2026-12-15T21:31:31Z",
+  "event": "pull_request",
+  "head_branch": "inf/ci-shared-postgres-tests",
+  "head_commit": {
+   "message": "test(ci): run shared PostgreSQL permission tests in quality gates"
+  },
+  "head_repository": {
+   "full_name": "ignition-is-go/service"
+  },
+  "head_sha": "027af9e35682e41eb574da6d78d21f392886600d",
+  "html_url": "https://github.com/ignition-is-go/service/actions/runs/49652424182",
+  "id": 49652424182,
+  "name": "Quality gates",
+  "pull_requests": [],
+  "repository": {
+   "full_name": "ignition-is-go/service",
+   "name": "service"
+  },
+  "run_attempt": 2,
+  "run_number": 446,
+  "status": "completed",
+  "triggering_actor": {
+   "login": "trevorsargent"
+  },
+  "updated_at": "2026-12-15T22:22:10Z"
+ },
+ "service-49728564040": {
+  "actor": {
+   "login": "trevorsargent"
+  },
+  "conclusion": "failure",
+  "created_at": "2026-12-16T05:41:59Z",
+  "event": "pull_request",
+  "head_branch": "inf/group-permission-change-rows",
+  "head_commit": {
+   "message": "ci: start quality gates on the retargeted branch"
+  },
+  "head_repository": {
+   "full_name": "ignition-is-go/service"
+  },
+  "head_sha": "94c3cab2ffc4e3102496aebce379a868024862b9",
+  "html_url": "https://github.com/ignition-is-go/service/actions/runs/49728564040",
+  "id": 49728564040,
+  "name": "Quality gates",
+  "pull_requests": [],
+  "repository": {
+   "full_name": "ignition-is-go/service",
+   "name": "service"
+  },
+  "run_attempt": 1,
+  "run_number": 484,
+  "status": "completed",
+  "triggering_actor": {
+   "login": "trevorsargent"
+  },
+  "updated_at": "2026-12-16T05:52:03Z"
+ },
+ "service-49831433369": {
+  "actor": {
+   "login": "release-bot[bot]"
+  },
+  "conclusion": "failure",
+  "created_at": "2026-12-16T15:21:00Z",
+  "event": "push",
+  "head_branch": "main",
+  "head_commit": {
+   "message": "chore(release): v7.10.1"
+  },
+  "head_repository": {
+   "full_name": "ignition-is-go/service"
+  },
+  "head_sha": "bec645adf392c13932cd9dc2e3685f00eaa3a454",
+  "html_url": "https://github.com/ignition-is-go/service/actions/runs/49831433369",
+  "id": 49831433369,
+  "name": "Quality gates",
+  "pull_requests": [],
+  "repository": {
+   "full_name": "ignition-is-go/service",
+   "name": "service"
+  },
+  "run_attempt": 1,
+  "run_number": 489,
+  "status": "completed",
+  "triggering_actor": {
+   "login": "release-bot[bot]"
+  },
+  "updated_at": "2026-12-16T15:51:40Z"
+ },
+ "shared-actions-43497068601": {
+  "actor": {
+   "login": "dependabot[bot]"
+  },
+  "conclusion": "failure",
+  "created_at": "2026-11-13T19:57:42Z",
+  "event": "pull_request",
+  "head_branch": "dependabot/npm_and_yarn/actions/cache/fast-xml-parser-5.12.1",
+  "head_commit": {
+   "message": "build(deps): bump fast-xml-parser in /actions/cache"
+  },
+  "head_repository": {
+   "full_name": "ignition-is-go/shared-actions"
+  },
+  "head_sha": "6bf4dfb1082fe91651c4bd4d7211a305181ffb8c",
+  "html_url": "https://github.com/ignition-is-go/shared-actions/actions/runs/43497068601",
+  "id": 43497068601,
+  "name": "Contract tests",
+  "pull_requests": [
+   {
+    "number": 33
+   }
+  ],
+  "repository": {
+   "full_name": "ignition-is-go/shared-actions",
+   "name": "shared-actions"
+  },
+  "run_attempt": 2,
+  "run_number": 103,
+  "status": "completed",
+  "triggering_actor": {
+   "login": "teammate"
+  },
+  "updated_at": "2026-11-13T21:44:11Z"
+ },
+ "ui-kit-49854874525": {
+  "actor": {
+   "login": "trevorsargent"
+  },
+  "conclusion": "failure",
+  "created_at": "2026-12-16T17:07:10Z",
+  "event": "pull_request",
+  "head_branch": "feat/parity",
+  "head_commit": {
+   "message": "build(web): refresh the example lock file"
+  },
+  "head_repository": {
+   "full_name": "ignition-is-go/ui-kit"
+  },
+  "head_sha": "d86390237cce9e6d7eb909e1d5984f17685f805c",
+  "html_url": "https://github.com/ignition-is-go/ui-kit/actions/runs/49854874525",
+  "id": 49854874525,
+  "name": "CI",
+  "pull_requests": [
+   {
+    "number": 13
+   }
+  ],
+  "repository": {
+   "full_name": "ignition-is-go/ui-kit",
+   "name": "ui-kit"
+  },
+  "run_attempt": 1,
+  "run_number": 151,
+  "status": "completed",
+  "triggering_actor": {
+   "login": "trevorsargent"
+  },
+  "updated_at": "2026-12-16T17:36:45Z"
+ }
+}
