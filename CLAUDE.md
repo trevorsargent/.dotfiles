@@ -111,3 +111,5 @@ Each top-level directory is an independent Stow package containing configuration
 **Hyprland config changes**: Edit the appropriate config file in `hypr/conf/` rather than the main `hyprland.conf`
 
 **Machine-specific settings**: Use `*.local.zsh` files (gitignored) for secrets or local overrides
+
+**Repository names**: Committed files name no repositories or organizations — no owner/name pairs, repository URLs or organization names, this repository's own included. Keep them in local configuration that isn't committed (as `ci-watch` and the eww CI widget do), and refer to public projects by name
